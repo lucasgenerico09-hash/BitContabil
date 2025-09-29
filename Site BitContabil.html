@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitContábil - Somando Tecnologia, Multiplicando Resultados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-escuro: #0a192f;
+            --azul-claro-fundo: #0e203a;
+            --dourado: #ffc400;
+            --prata: #c0c0c0;
+            --branco-texto: #e2e8f0;
+            --texto-secundario: #a0aec0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background-color: var(--azul-escuro);
+            color: var(--branco-texto);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            background-color: var(--azul-escuro);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-left .logo img {
+            height: 60px; /* Aumentei o tamanho da logo */
+            margin-right: 15px;
+        }
+
+        .header-left .brand-info h1 {
+            font-size: 1.2em;
+            color: var(--branco-texto);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .header-left .brand-info p {
+            font-size: 0.8em;
+            color: var(--texto-secundario);
+            margin: 0;
+        }
+
+        .nav-buttons a {
+            color: var(--branco-texto);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-buttons a:hover {
+            color: var(--dourado);
+        }
+
+        .nav-buttons .btn-primary {
+            background-color: var(--dourado);
+            color: var(--azul-escuro);
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-left: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-buttons .btn-primary:hover {
+            background-color: #ffd700;
+        }
+
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 0;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 2;
+        }
+
+        .hero-content .subtitle {
+            color: var(--texto-secundario);
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h2 .highlight {
+            color: var(--dourado);
+        }
+
+        .hero-content p {
+            font-size: 1.1em;
+            color: var(--texto-secundario);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-buttons .btn-primary,
+        .hero-buttons .btn-secondary {
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .hero-buttons .btn-primary {
+            background-color: var(--dourado);
+            color: var(--azul-escuro);
+        }
+
+        .hero-buttons .btn-primary:hover {
+            background-color: #ffd700;
+        }
+
+        .hero-buttons .btn-secondary {
+            background-color: transparent;
+            color: var(--branco-texto);
+            border: 1px solid var(--prata);
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background-color: var(--prata);
+            color: var(--azul-escuro);
+        }
+
+        .hero-sidebar {
+            flex: 1;
+            background-color: var(--azul-claro-fundo);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-sidebar .logo-small img {
+            height: 30px;
+            margin-bottom: 15px;
+        }
+
+        .hero-sidebar h3 {
+            font-size: 1.1em;
+            color: var(--branco-texto);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .hero-sidebar p {
+            font-size: 0.9em;
+            color: var(--texto-secundario);
+            margin-bottom: 25px;
+        }
+        .hero-sidebar .btn-sidebar {
+            background-color: var(--dourado);
+            color: var(--azul-escuro);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .hero-sidebar .btn-sidebar:hover {
+            background-color: #ffd700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .service-card {
+            background-color: var(--azul-claro-fundo);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 1.4em;
+            color: var(--dourado);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 0.95em;
+            color: var(--texto-secundario);
+            line-height: 1.5;
+        }
+
+        .about-us-section {
+            padding: 60px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-us-content {
+            flex: 2;
+        }
+
+        .about-us-content h2 {
+            font-size: 2em;
+            color: var(--dourado);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .about-us-content p {
+            color: var(--texto-secundario);
+            font-size: 1.05em;
+        }
+
+        .experience-block {
+            flex: 1;
+            text-align: right;
+        }
+
+        .experience-block h3 {
+            font-size: 2.5em;
+            color: var(--branco-texto);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .experience-block p {
+            font-size: 1em;
+            color: var(--texto-secundario);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        footer .footer-logo img {
+            max-width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            color: var(--texto-secundario);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 900px) {
+            .hero-section, .about-us-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-sidebar, .experience-block {
+                margin-top: 40px;
+            }
+            .about-us-content h2 {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-buttons {
+                margin-top: 20px;
+            }
+            .nav-buttons a {
+                margin: 0 10px;
+            }
+            .nav-buttons .btn-primary {
+                margin-left: 10px;
+            }
+            .hero-content h2 {
+                font-size: 2.2em;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-left {
+                flex-direction: column;
+            }
+            .header-left .logo img {
+                margin-bottom: 10px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-main">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="Logo sem Fundo.png" alt="Logo BitContábil">
+                </div>
+                <div class="brand-info">
+                    <h1>BitContábil</h1>
+                    <p>Somando tecnologia, multiplicando resultados</p>
+                </div>
+            </div>
+            <nav class="nav-buttons">
+                <a href="#about-us">Sobre</a>
+                <a href="#services">Serviços</a>
+                <a href="#contact" class="btn-primary">Fale Conosco</a>
+            </nav>
+        </header>
+    </div>
+
+    <main class="container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="subtitle">Contabilidade para TI</p>
+                <h2>Automação contábil <span class="highlight">Bit a Bit</span> para você focar em inovar</h2>
+                <p>Integramos processos, reduzimos riscos fiscais e entregamos relatórios claros para que sua startup ou empresa de tecnologia escale com segurança.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Fale Conosco</a>
+                    <a href="#services" class="btn-secondary">Conheça os serviços</a>
+                </div>
+            </div>
+            <div class="hero-sidebar">
+                <div class="logo-small">
+                    <img src="Logo sem Fundo.png" alt="Logo BitContábil Pequena">
+                </div>
+                <h3>BitContábil</h3>
+                <p>Soluções contábeis automatizadas e consultoria especializada para quem faz tecnologia.</p>
+                <a href="#contact" class="btn-sidebar">Solicitar Orçamento</a>
+            </div>
+        </section>
+
+        <section id="services" class="services-grid">
+            <div class="service-card">
+                <h3>Abertura & Legalização</h3>
+                <p>Da abertura até a regularização — cuidamos de toda a burocracia.</p>
+            </div>
+            <div class="service-card">
+                <h3>Planejamento Tributário</h3>
+                <p>Estratégias para pagar somente o que deve, com segurança jurídica.</p>
+            </div>
+            <div class="service-card">
+                <h3>Contabilidade Mensal</h3>
+                <p>Balancetes e demonstrativos claros para decisões mais rápidas.</p>
+            </div>
+        </section>
+
+        <section id="about-us" class="about-us-section">
+            <div class="about-us-content">
+                <h2>Sobre Nós</h2>
+                <p>A <strong>Bitcontábil</strong> nasceu com o propósito de revolucionar a contabilidade para o setor de Tecnologia da Informação. Somos uma empresa ingressante no mercado, mas com uma ambição clara: ir além da simples prestação de serviços. Acreditamos que a contabilidade pode e deve ser uma ferramenta de crescimento e inovação para o seu negócio. Nosso objetivo não é apenas cuidar de burocracias, mas atuar como seu parceiro estratégico, oferecendo soluções contábeis que se integram perfeitamente à sua operação. Para isso, estamos empenhados em desenvolver tecnologias e ferramentas especializadas que simplifiquem os processos e forneçam dados precisos e ágeis, permitindo que você e sua equipe foquem no desenvolvimento e na expansão. Somos contadores com mentalidade de desenvolvedores, e estamos prontos para somar tecnologia e multiplicar os seus resultados.</p>
+            </div>
+            <div class="experience-block">
+                <h3>+10 anos</h3>
+                <p>de experiência combinada em contabilidade de TI</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-logo">
+                <img src="Logo sem Fundo.png" alt="Logo BitContábil">
+            </div>
+            <p><strong>Telefone:</strong> 2222-1234</p>
+            <p><strong>Endereço:</strong> Av. Brigadeiro Faria Lima, 1309, Pinheiros, São Paulo</p>
+            <p>BitContábil © 2024. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
